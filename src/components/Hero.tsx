@@ -1,0 +1,218 @@
+import { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, Shield, Cctv, Building2, Users, Car, Flame, UserPlus } from 'lucide-react';
+
+import hero2 from '@/assets/cam.jpg';
+import hero3 from '@/assets/cam3.jpg';
+
+
+const Hero = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const slides = [
+    {
+      image: "https://i.ibb.co/wZp3wVVJ/security.jpg",
+      title: 'Professional Security Solutions',
+      subtitle: 'Protecting What Matters Most',
+    },
+    {
+      image: hero2,
+      title: 'Corporate & Industrial Security',
+      subtitle: 'Advanced Protection Systems',
+    },
+    {
+      image: hero3,
+      title: '24/7 Monitoring & Support',
+      subtitle: 'Your Safety, Our Priority',
+    },
+  ];
+
+  const services = [
+    {
+      icon: Shield,
+      title: 'Corporate & Industrial Security',
+      color: 'from-primary to-primary/80',
+    },
+    {
+      icon: Cctv,
+      title: 'Residential & Commercial Security',
+      color: 'from-secondary to-secondary/80',
+    },
+    {
+      icon: Building2,
+      title: 'Facility & Housekeeping Management',
+      color: 'from-accent to-accent/80',
+    },
+    {
+      icon: Car,
+      title: 'Valet Parking',
+      color: 'from-primary to-primary/70',
+    },
+    {
+      icon: Flame,
+      title: 'Fire Safety',
+      color: 'from-destructive to-destructive/80',
+    },
+    {
+      icon: UserPlus,
+      title: 'Outsourcing Manpower',
+      color: 'from-secondary to-secondary/70',
+    },
+  ];
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, slides.length]);
+
+  const nextSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setIsAutoPlaying(false);
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  return (
+    <section className="relative min-h-screen">
+      {/* Carousel */}
+      <div className="relative h-[80vh] overflow-hidden">
+        {slides.map((slide, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+              index === currentSlide
+                ? 'opacity-100 scale-100'
+                : 'opacity-0 scale-105'
+            }`}
+          >
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-transparent z-10"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-accent/20 via-transparent to-transparent z-10"></div>
+          <img
+            src={slide.image}
+            alt={slide.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 z-20 flex items-center">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                className={`max-w-3xl transition-all duration-1000 delay-200 ${
+                  index === currentSlide
+                    ? 'translate-x-0 opacity-100'
+                    : '-translate-x-10 opacity-0'
+                }`}
+              >
+                <div className="inline-block mb-4">
+                  <span className="px-4 py-2 bg-accent/20 backdrop-blur-sm text-accent-foreground border border-accent/30 rounded-full text-sm font-bold uppercase tracking-wider">
+                    Premium Security Services
+                  </span>
+                </div>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-6 leading-tight drop-shadow-2xl">
+                  {slide.title}
+                </h1>
+                <p className="text-xl sm:text-2xl md:text-3xl text-primary-foreground/95 mb-8 font-light leading-relaxed drop-shadow-lg">
+                  {slide.subtitle}
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  {/* <button className="group px-8 py-4 bg-gradient-to-r from-[#cf150e] via-[#cf150e] to-[#cf150e]/90 text-white font-bold rounded-lg shadow-2xl shadow-[#cf150e]/50 hover:shadow-[#cf150e]/70 hover:scale-105 transition-all duration-300 relative overflow-hidden"
+>
+                    <span className="relative z-10">Get Started</span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-accent/0 via-white/30 to-accent/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                  </button> */}
+                  {/* <button className="px-8 py-4 bg-background/10 backdrop-blur-md text-primary-foreground font-bold rounded-lg border-2 border-primary-foreground/40 hover:bg-background/20 hover:border-primary-foreground/60 hover:scale-105 transition-all duration-300 shadow-xl">
+                    Learn More
+                  </button> */}
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* Navigation Arrows */}
+       <button
+  onClick={prevSlide}
+  className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-30 text-primary-foreground hover:text-accent transition-transform duration-300 group"
+  aria-label="Previous slide"
+>
+  <ChevronLeft className="w-8 h-8 sm:w-10 sm:h-10 transition-transform group-hover:-translate-x-1" />
+</button>
+
+<button
+  onClick={nextSlide}
+  className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-30 text-primary-foreground hover:text-accent transition-transform duration-300 group"
+  aria-label="Next slide"
+>
+  <ChevronRight className="w-8 h-8 sm:w-10 sm:h-10 transition-transform group-hover:translate-x-1" />
+</button>
+
+
+        {/* Slide Indicators */}
+        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-3 bg-background/20 backdrop-blur-md px-4 py-2.5 rounded-full border border-primary-foreground/20">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => {
+                setIsAutoPlaying(false);
+                setCurrentSlide(index);
+              }}
+              className={`h-2 rounded-full transition-all duration-500 ${
+                index === currentSlide
+                  ? 'w-12 bg-accent shadow-lg shadow-accent/50'
+                  : 'w-8 bg-primary-foreground/50 hover:bg-primary-foreground/70 hover:w-10'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            ></button>
+          ))}
+        </div> */}
+      </div>
+
+      {/* Services Section */}
+      <div className="relative -mt-32 z-30 pb-20 hidden sm:block">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-background/98 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border border-border/50">
+      <div className="text-center mb-8">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+          Comprehensive Security Solutions
+        </h2>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+        {services.map((service, index) => {
+          const Icon = service.icon;
+          return (
+            <div
+              key={index}
+              className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-muted/50 to-muted/30 p-5 hover:shadow-xl hover:shadow-accent/10 transition-all duration-300 hover:-translate-y-2 border border-border/50 hover:border-accent/40 cursor-pointer"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+              <div className="flex flex-col items-center text-center gap-3">
+                <div
+                  className={`relative w-14 h-14 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg`}
+                >
+                  <Icon className="w-7 h-7 text-primary-foreground" />
+                </div>
+                <h3 className="relative text-sm font-bold text-foreground group-hover:text-accent transition-colors duration-300 leading-tight">
+                  {service.title}
+                </h3>
+              </div>
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full"></div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</div>
+
+    </section>
+  );
+};
+
+export default Hero;
