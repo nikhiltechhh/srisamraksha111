@@ -5,27 +5,32 @@ const Clients = () => {
   const clients = [
     
     {
-      name: 'Sunrise Hospitals',
-      logo: 'https://sunrisehospitalskakinada.in/wp-content/uploads/2024/10/Asset-3.png',
-      alt: 'Sunrise Hospitals Logo'
+      name: 'Misamma',
+      logo: 'https://tvc-7125-3237-1664.s3.ap-south-1.amazonaws.com/Tvc%20-%202026-05-20T151607.706-800x400.webp?2026-05-20T09:46:24.285Z',
+      alt: 'Misamma Logo'
     },
    
     {
-      name: 'Bajrang Jwellers',
-      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpFN6RsPwrCzoBShuxhmvqyOYZlqy2GkFG8w&s',
-      alt: 'Infosys Logo'
+      name: 'Kisan Fashion Mall',
+      logo: 'https://kisanfashionmall.com/assets/image_1771953682496-CTCbNv9t.png',
+      alt: ' Logo'
     },
     
     
     {
-      name: 'Vijetha Hospitals',
+      name: 'Garuda Vastra Silks',
       logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbLHlZ38iYRTWK1q6TUU9cwBocw_sI3Ppi9g&s',
-      alt: 'Amazon Logo'
+      alt: 'GV Logo'
     },
     {
-      name: 'Balaji Jwellerys',
-      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQZzqVKgGLCT8DeyIlSIdz15XF1OvHNaYX7dWx4oDnoyiuJwGT8IsyeeKjZ7rTxoeYQAo&usqp=CAU',
-      alt: 'Microsoft Logo'
+      name: 'Kidz Mall',
+      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvrmuUguoI8jVFTGr3IySV6QiHyKHah2Y9z6esZsGdAQ&s',
+      alt: 'Logo'
+    },
+     {
+      name: 'GVT Mall',
+      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSot7DmlFIpNY_rEO1wra8FChARdD4MXcurR_q2BwAPgVa0XJwaPDNsggfQ&s=10',
+      alt: ' Logo'
     },
    
   ];
