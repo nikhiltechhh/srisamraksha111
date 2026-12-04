@@ -26,100 +26,53 @@ const Founder = () => {
             </div>
           </div>
 
-         {/* Main Content Grid */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Founder Section */}
-          <div className="space-y-6">
-            {/* Founder Image */}
-            
-
-            {/* Name and Title */}
-            <div className="text-center">
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Mr. K. Naveen Reddy
-              </h3>
-              <p className="text-primary font-semibold text-lg">Founder</p>
-              <p className="text-sm text-muted-foreground mt-1">Sri Samraksha Security Services Pvt. Ltd.</p>
-            </div>
-
-            {/* Brief Description */}
-            <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                With over <span className="font-semibold text-foreground">10 years of hands-on experience</span> in security 
-                and facility management, Mr. Naveen Reddy founded Sri Samraksha to deliver trustworthy, 
-                disciplined, and professional security solutions.
-              </p>
+          {/* Main Content Grid */}
+          <div className="grid grid-cols-1 max-w-2xl mx-auto gap-8 lg:gap-12 items-start">
+            {/* Founder Section */}
+            <div className="space-y-6">
+              {/* Founder Image */}
               
-              {/* Quote */}
-              <div className="relative border-l-4 border-primary pl-4 py-2 bg-primary/5 rounded-r-lg mt-6">
-                <p className="italic text-foreground font-medium text-sm md:text-base">
-                  "Security is not just about protection — it's about trust, discipline, and dedication."
+
+              {/* Name and Title */}
+              <div className="text-center">
+                <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                  Mr. K. Naveen Reddy
+                </h3>
+                <p className="text-primary font-semibold text-lg">Founder</p>
+                <p className="text-sm text-muted-foreground mt-1">Sri Samraksha Security Services Pvt. Ltd.</p>
+              </div>
+
+              {/* Brief Description */}
+              <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  With over <span className="font-semibold text-foreground">10 years of hands-on experience</span> in security 
+                  and facility management, Mr. Naveen Reddy founded Sri Samraksha to deliver trustworthy, 
+                  disciplined, and professional security solutions.
                 </p>
-                <p className="text-right text-sm text-muted-foreground mt-2">— Naveen Reddy</p>
+                
+                {/* Quote */}
+                <div className="relative border-l-4 border-primary pl-4 py-2 bg-primary/5 rounded-r-lg mt-6">
+                  <p className="italic text-foreground font-medium text-sm md:text-base">
+                    "Security is not just about protection — it's about trust, discipline, and dedication."
+                  </p>
+                  <p className="text-right text-sm text-muted-foreground mt-2">— Naveen Reddy</p>
+                </div>
+              </div>
+
+              {/* Read More Button */}
+              <div className="text-center pt-4">
+                <Link to="/founderdetails">
+                  <Button
+                    size="lg"
+                    className="group bg-[#cf150e] hover:bg-[#b5120b] text-white font-semibold px-8 py-4 shadow-lg hover:shadow-[#cf150e]/40 transition-all duration-300"
+                  >
+                    Read Full Story
+                    <Award className="ml-2 w-4 h-4 group-hover:rotate-12 transition-transform" />
+                  </Button>
+                </Link>
               </div>
             </div>
-
-            {/* Read More Button */}
-            <div className="text-center pt-4">
-              <Link to="/founderdetails">
-                <Button
-                  size="lg"
-                  className="group bg-[#cf150e] hover:bg-[#b5120b] text-white font-semibold px-8 py-4 shadow-lg hover:shadow-[#cf150e]/40 transition-all duration-300"
-                >
-                  Read Full Story
-                  <Award className="ml-2 w-4 h-4 group-hover:rotate-12 transition-transform" />
-                </Button>
-              </Link>
-            </div>
           </div>
-
-          {/* Managing Director Section */}
-          <div className="space-y-6">
-            {/* MD Image Placeholder */}
-
-
-
-            {/* Name and Title */}
-            <div className="text-center">
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Mr. Vamshi Krishna Reddy
-              </h3>
-              <p className="text-primary font-semibold text-lg">Managing Director</p>
-              <p className="text-sm text-muted-foreground mt-1">Sri Samraksha Security Services Pvt. Ltd.</p>
-            </div>
-
-            {/* Brief Description */}
-            <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                As Managing Director, Mr. Vamshi Krishna Reddy brings <span className="font-semibold text-foreground">strategic leadership</span> and 
-                operational excellence to Sri Samraksha, ensuring the highest standards of security services and client satisfaction.
-              </p>
-              
-              {/* Quote */}
-              <div className="relative border-l-4 border-primary pl-4 py-2 bg-primary/5 rounded-r-lg mt-6">
-                <p className="italic text-foreground font-medium text-sm md:text-base">
-                  "Excellence in security comes from unwavering commitment to our clients and our team."
-                </p>
-                <p className="text-right text-sm text-muted-foreground mt-2">— Vamshi</p>
-              </div>
-            </div>
-
-            {/* Read More Button */}
-            {/* <div className="text-center pt-4">
-              <Link to="/founderdetails">
-                <Button
-                  size="lg"
-                  className="group bg-[#cf150e] hover:bg-[#b5120b] text-white font-semibold px-8 py-4 shadow-lg hover:shadow-[#cf150e]/40 transition-all duration-300"
-                >
-                  Read Full Story
-                  <Award className="ml-2 w-4 h-4 group-hover:rotate-12 transition-transform" />
-                </Button>
-              </Link>
-            </div> */}
-          </div>
-        </div>
-
-       
         </div>
       </div>
     </section>

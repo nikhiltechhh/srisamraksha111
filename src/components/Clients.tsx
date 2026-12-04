@@ -3,20 +3,26 @@ import React from 'react';
 const Clients = () => {
   // Real Hyderabad-based companies with their logos
   const clients = [
-    
     {
       name: 'Misamma',
-      logo: 'https://tvc-7125-3237-1664.s3.ap-south-1.amazonaws.com/Tvc%20-%202026-05-20T151607.706-800x400.webp?2026-05-20T09:46:24.285Z',
+      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-a3Xmqu6Atk2XxdaWAYM0aIh8LCkUcRq43XKdbQbOMg&s',
       alt: 'Misamma Logo'
     },
-   
     {
       name: 'Kisan Fashion Mall',
       logo: 'https://kisanfashionmall.com/assets/image_1771953682496-CTCbNv9t.png',
       alt: ' Logo'
     },
-    
-    
+     {
+      name: 'Sri Vaibavam',
+      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAjA5RfNm_ZHV2Hx6leVeaedaqL7Kz2DEG1NUroXQ8Zyh30cK-w49yxJo&s=10',
+      alt: ' Logo'
+    },
+     {
+      name: 'Aakruti Shopping Mall',
+      logo: 'https://aakruti.shop/cdn/shop/files/aakruti-logo_2.png?v=1761815615&width=3840',
+      alt: ' Logo'
+    },
     {
       name: 'Garuda Vastra Silks',
       logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbLHlZ38iYRTWK1q6TUU9cwBocw_sI3Ppi9g&s',
@@ -27,12 +33,11 @@ const Clients = () => {
       logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvrmuUguoI8jVFTGr3IySV6QiHyKHah2Y9z6esZsGdAQ&s',
       alt: 'Logo'
     },
-     {
+    {
       name: 'GVT Mall',
       logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSot7DmlFIpNY_rEO1wra8FChARdD4MXcurR_q2BwAPgVa0XJwaPDNsggfQ&s=10',
       alt: ' Logo'
     },
-   
   ];
 
   // Duplicate clients for seamless infinite scroll
@@ -65,11 +70,11 @@ const Clients = () => {
                   key={`${client.name}-${index}`}
                   className="flex-shrink-0 mx-6 sm:mx-8 md:mx-12"
                 >
-                  <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 sm:p-8 w-40 h-28 sm:w-48 sm:h-32 flex items-center justify-center group-hover:scale-105">
+                  <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-2 sm:p-3 w-40 h-28 sm:w-48 sm:h-32 flex items-center justify-center group-hover:scale-105">
                     <img
                       src={client.logo}
                       alt={client.alt}
-                      className="max-w-full max-h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+                      className="w-full h-full object-contain transition-all duration-300"
                       loading="lazy"
                     />
                   </div>
@@ -80,7 +85,6 @@ const Clients = () => {
         </div>
 
         {/* Stats Section */}
-        
       </div>
 
       <style>{`
